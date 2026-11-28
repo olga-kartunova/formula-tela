@@ -464,7 +464,7 @@ body.ai-open .fab, body.menu-open .fab { opacity: 0; pointer-events: none; }
 .modal .lead { margin-left: auto; margin-right: auto; }
 .booking-subject { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--gold-light); margin-bottom: 8px; }
 .contact-list { display: grid; gap: 12px; margin-top: 22px; text-align: left; }
-.contact-btn { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--graphite); transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease); }
+.contact-btn { width: 100%; text-align: left; display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--graphite); transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease); }
 .contact-btn:hover { border-color: var(--gold); background: var(--graphite-2); transform: translateY(-2px); }
 .contact-btn__icon { width: 26px; height: 26px; color: var(--gold); flex: none; }
 .contact-btn__icon svg { width: 100%; height: 100%; }
@@ -811,10 +811,10 @@ body.ai-open .fab, body.menu-open .fab { opacity: 0; pointer-events: none; }
           <h2 class="h2 booking-card__title" id="booking-heading">Работаем по предварительной записи</h2>
           <div class="ornament" aria-hidden="true"><i></i><b></b><i></i></div>
           <p class="booking-card__copy"><strong>Отель Villa Adriano</strong><br>Эстосадок, Берёзовая улица, 59</p>
-          <p class="booking-card__copy">Дату и время приёма согласовываем индивидуально по телефону. Для уточнения подробностей свяжитесь с нами по телефону или через VK.</p>
+          <p class="booking-card__copy">Дату и время приёма согласовываем индивидуально по телефону. Для знакомства с процедурами откройте AI-ассистента в деморежиме.</p>
           <div class="final__btns">
             <a class="btn btn--gold" href="tel:+79288503808">Позвонить</a>
-            <a class="btn btn--line" href="https://vk.ru/kartunova222" target="_blank" rel="noopener noreferrer">Написать в VK</a>
+            <button type="button" class="btn btn--line" data-open-ai>Открыть AI-ассистента · демо</button>
           </div>
         </div>
       </div>
@@ -834,7 +834,7 @@ body.ai-open .fab, body.menu-open .fab { opacity: 0; pointer-events: none; }
       <div class="footer__contacts">
         <span class="card__label">Запись и вопросы</span>
         <a data-phone href="tel:+79288503808">+7 (928) 850-38-08</a>
-        <a data-vk href="https://vk.ru/kartunova222" target="_blank" rel="noopener noreferrer">vk.ru/kartunova222</a>
+        <button type="button" class="btn btn--line btn--sm" data-open-ai>AI-ассистент · демо</button>
         <!-- Заполнить после подтверждения. Снять hidden у заполненных строк и списка. -->
         <dl class="footer__facts" hidden>
           <div hidden><dt>Исполнитель</dt><dd data-verified-provider></dd></div>
@@ -873,7 +873,7 @@ body.ai-open .fab, body.menu-open .fab { opacity: 0; pointer-events: none; }
       <h2 class="h3" id="booking-title">Записаться</h2>
       <div class="ornament" aria-hidden="true"><i></i><b></b><i></i></div>
       <p class="booking-subject" id="booking-subject" hidden></p>
-      <p class="muted">Приём в кабинете при отеле Villa Adriano. Адрес: Эстосадок, Берёзовая улица, 59. Дату и время согласуем по телефону. Для вопросов можно написать в VK.</p>
+      <p class="muted">Приём в кабинете при отеле Villa Adriano. Адрес: Эстосадок, Берёзовая улица, 59. Дату и время согласуем по телефону. Для знакомства с процедурами откройте AI-ассистента в деморежиме.</p>
       <div class="contact-list" id="booking-links"></div>
     </div>
   </div>
@@ -980,8 +980,6 @@ window.FormulaData = {
   contacts: {
     phone: "+7 (928) 850-38-08",
     phoneHref: "tel:+79288503808",
-    vk: "https://vk.ru/kartunova222",
-    vkLabel: "vk.ru/kartunova222",
     max: null            // ссылка на Max — вставить, когда будет
   },
 
@@ -1704,7 +1702,7 @@ window.FormulaData = {
       }
       box.innerHTML = "";
 
-      const phone = h("div", "phone-row", "<span><small>Позвонить или написать</small><b>" + esc(c.phone) + "</b></span>");
+      const phone = h("div", "phone-row", "<span><small>Позвонить для записи</small><b>" + esc(c.phone) + "</b></span>");
       const btns = h("div", "phone-row__btns");
       const call = h("a", "btn btn--gold", "Позвонить");
       call.href = c.phoneHref;
@@ -1720,9 +1718,16 @@ window.FormulaData = {
       phone.appendChild(btns);
       box.appendChild(phone);
 
-      const vk = h("a", "contact-btn", '<span class="contact-btn__icon">' + I.arrow + "</span><span><small>Написать во ВКонтакте</small><b>" + esc(c.vkLabel) + "</b></span>");
-      vk.href = c.vk; vk.target = "_blank"; vk.rel = "noopener";
-      box.appendChild(vk);
+      const assistant = window.FormulaAssistant;
+      const mode = assistant.provider.isDemo ? "<small>Демонстрационный режим</small>" : "";
+      const help = h("button", "contact-btn", '<span class="contact-btn__icon">' + I.arrow +
+        '</span><span><b>Открыть AI-ассистента</b>' + mode + '</span>');
+      help.type = "button";
+      help.addEventListener("click", () => {
+        Modal.close($("#booking-modal"));
+        assistant.open();
+      });
+      box.appendChild(help);
 
       if (c.max) {
         const mx = h("a", "contact-btn", '<span class="contact-btn__icon">' + I.arrow + "</span><span><small>Написать в Max</small><b>Открыть чат</b></span>");
@@ -1858,7 +1863,6 @@ window.FormulaData = {
   function renderContacts() {
     const c = D.contacts;
     $$("[data-phone]").forEach(a => { a.textContent = c.phone; a.href = c.phoneHref; });
-    $$("[data-vk]").forEach(a => { a.textContent = c.vkLabel; a.href = c.vk; });
     const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
   }
 
