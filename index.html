@@ -359,7 +359,15 @@ ul, ol { list-style: none; }
 .final__in { position: relative; }
 .final__mark { display: block; width: 130px; margin: 0 auto 14px; color: var(--gold); }
 .final__mark svg { width: 100%; height: auto; }
-.final__script { font-size: clamp(21px, 5vw, 28px); margin-bottom: 30px; }
+.booking-card {
+  max-width: 820px; margin-inline: auto; padding: clamp(24px, 6vw, 56px) clamp(16px, 5vw, 52px);
+  border: 1px solid var(--line-strong); border-radius: 20px;
+  background: radial-gradient(ellipse at top, rgba(201, 164, 92, 0.12), transparent 72%), var(--graphite);
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.3);
+}
+.booking-card__location { margin-bottom: 14px; color: var(--gold-light); font-size: 14px; letter-spacing: 0.1em; }
+.booking-card__title { overflow-wrap: anywhere; }
+.booking-card__copy { max-width: 50ch; margin: 0 auto 26px; color: var(--milk); font-size: clamp(16px, 2.5vw, 18px); }
 .final__btns { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 340px; margin: 0 auto; }
 .final__btns .btn:not(.btn--text) { width: 100%; }
 
@@ -794,17 +802,19 @@ body.ai-open .fab, body.menu-open .fab { opacity: 0; pointer-events: none; }
     </section>
 
     <!-- ===== ЗАПИСЬ ===== -->
-    <section class="section final" id="booking">
+    <section class="section final" id="booking" aria-labelledby="booking-heading">
       <div class="final__glow" aria-hidden="true"></div>
-      <div class="wrap final__in reveal">
-        <span class="final__mark" data-monogram></span>
-        <h2 class="h2">Выберите свою программу</h2>
-        <div class="ornament" aria-hidden="true"><i></i><b></b><i></i></div>
-        <p class="script final__script">Лёгкость — это не цель. Это образ жизни.</p>
-        <div class="final__btns">
-          <button type="button" class="btn btn--gold" data-open-ai>Попробовать демоподбор</button>
-          <a class="btn btn--line" href="tel:+79288503808" data-book>Записаться</a>
-          <button type="button" class="btn btn--text" data-open-ai>Открыть демопомощника</button>
+      <div class="wrap final__in">
+        <div class="booking-card">
+          <span class="final__mark" data-monogram aria-hidden="true"></span>
+          <p class="booking-card__location">Выездное обслуживание · Красная Поляна</p>
+          <h2 class="h2 booking-card__title" id="booking-heading">Работаем по предварительной записи</h2>
+          <div class="ornament" aria-hidden="true"><i></i><b></b><i></i></div>
+          <p class="booking-card__copy">Индивидуально согласовываем удобное для вас время и место. Для уточнения подробностей и записи свяжитесь с нами по телефону или через VK.</p>
+          <div class="final__btns">
+            <a class="btn btn--gold" href="tel:+79288503808">Позвонить</a>
+            <a class="btn btn--line" href="https://vk.ru/kartunova222" target="_blank" rel="noopener noreferrer">Написать в VK</a>
+          </div>
         </div>
       </div>
     </section>
@@ -827,8 +837,6 @@ body.ai-open .fab, body.menu-open .fab { opacity: 0; pointer-events: none; }
         <!-- Заполнить после подтверждения. Снять hidden у заполненных строк и списка. -->
         <dl class="footer__facts" hidden>
           <div hidden><dt>Исполнитель</dt><dd data-verified-provider></dd></div>
-          <div hidden><dt>Адрес приёма</dt><dd data-verified-address></dd></div>
-          <div hidden><dt>Часы приёма</dt><dd data-verified-hours></dd></div>
         </dl>
       </div>
     </div>
@@ -864,7 +872,7 @@ body.ai-open .fab, body.menu-open .fab { opacity: 0; pointer-events: none; }
       <h2 class="h3" id="booking-title">Записаться</h2>
       <div class="ornament" aria-hidden="true"><i></i><b></b><i></i></div>
       <p class="booking-subject" id="booking-subject" hidden></p>
-      <p class="muted">Выберите, как вам удобнее связаться. Онлайн-запись появится позже.</p>
+      <p class="muted">Выездное обслуживание в Красной Поляне. Дату, время и место согласуем по телефону. Для вопросов можно написать в VK.</p>
       <div class="contact-list" id="booking-links"></div>
     </div>
   </div>
